@@ -10,6 +10,7 @@ import {
   Globe
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { SEOHead } from '../components/layout/SEOHead';
 
 export const ContactPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -28,6 +29,22 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="space-y-16 py-12">
+      <SEOHead
+        title="Contact Us & Emergency Crisis Resources"
+        description="Get in touch with Life Recovery Society in Chillicothe, Ohio. Reach our team by phone or email, or access 24/7 crisis hotlines including 988 and the Ohio CareLine."
+        canonicalPath="/contact"
+        breadcrumbs={[
+          { name: "Home", item: "/" },
+          { name: "Contact", item: "/contact" },
+        ]}
+        keywords={[
+          "contact Life Recovery Society",
+          "addiction crisis help Chillicothe",
+          "recovery hotline Ross County Ohio",
+          "988 lifeline Ohio",
+          "Ohio CareLine",
+        ]}
+      />
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300">

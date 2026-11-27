@@ -28,6 +28,7 @@ import {
   IMPACT_SEED_RESIDENT_SERVICES 
 } from '../data/communityImpactData';
 import { WalkSession, EncounterPin, ResidentServiceRecord, RecoveryResidenceHouse } from '../types/communityImpact';
+import { SEOHead } from '../components/layout/SEOHead';
 
 export const CommunityImpactPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'report' | 'map' | 'residences' | 'services'>('report');
@@ -110,6 +111,23 @@ export const CommunityImpactPage: React.FC = () => {
 
   return (
     <div className="space-y-16 py-12">
+      <SEOHead
+        title="Community Impact & Street Outreach Telemetry"
+        description="Real-time consolidated impact data for Life Recovery Society, Made for More recovery residence, and Hope Dealers street ministry in Chillicothe and Ross County, Ohio."
+        canonicalPath="/community-impact"
+        breadcrumbs={[
+          { name: "Home", item: "/" },
+          { name: "Community Impact", item: "/community-impact" },
+        ]}
+        keywords={[
+          "community impact Life Recovery Society",
+          "Hope Dealers street ministry impact",
+          "Chillicothe street outreach statistics",
+          "recovery housing outcomes Ross County",
+          "volunteer hours Chillicothe Ohio",
+          "sidewalk prayer roster",
+        ]}
+      />
       {/* Page Hero */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
         <div className="inline-flex flex-wrap items-center justify-center gap-2">

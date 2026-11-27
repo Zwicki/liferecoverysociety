@@ -17,10 +17,27 @@ import {
   Globe
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { SEOHead } from '../components/layout/SEOHead';
 
 export const HomePage: React.FC = () => {
   return (
     <div className="space-y-24">
+      <SEOHead
+        title="Level II Recovery Residence & Sober Living in Chillicothe, Ohio"
+        description="Life Recovery Society operates 'Made for More' Level II NARR & Ohio Recovery Housing certified residences in Chillicothe, Ohio. Faith-based sober living, peer support, and Hope Dealers street ministry across Ross County."
+        canonicalPath="/"
+        keywords={[
+          "sober living Chillicothe Ohio",
+          "recovery housing Ross County",
+          "Level II recovery residence Ohio",
+          "Made for More recovery residence",
+          "Hope Dealers street outreach",
+          "NARR Level 2 certified sober home",
+          "Ohio Recovery Housing certified",
+          "faith-based addiction recovery",
+          "Life Recovery Society",
+        ]}
+      />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-dark-mesh pt-12 pb-20 lg:pt-20 lg:pb-32 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

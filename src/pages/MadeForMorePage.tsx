@@ -11,10 +11,29 @@ import {
   Shield
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { SEOHead } from '../components/layout/SEOHead';
 
 export const MadeForMorePage: React.FC = () => {
   return (
     <div className="space-y-24 py-12">
+      <SEOHead
+        title="Made for More Recovery Residence | Level II NARR & ORH Certified"
+        description="Explore Made for More: premier Level II monitored recovery housing in Chillicothe, Ohio for men and women. Separate wings, peer governance, random drug screening, and flexible vocational earn-while-you-heal work model."
+        canonicalPath="/made-for-more"
+        breadcrumbs={[
+          { name: "Home", item: "/" },
+          { name: "Made for More", item: "/made-for-more" },
+        ]}
+        keywords={[
+          "Made for More recovery residence",
+          "Level II recovery house Chillicothe",
+          "NARR Standard 3.0 Ohio",
+          "Ohio Recovery Housing certified Level 2",
+          "men sober living Chillicothe",
+          "women sober living Chillicothe",
+          "structured recovery home Ross County",
+        ]}
+      />
       {/* Hero Showcase */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

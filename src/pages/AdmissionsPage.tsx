@@ -10,6 +10,7 @@ import {
   Check
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { SEOHead } from '../components/layout/SEOHead';
 
 export const AdmissionsPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -60,6 +61,23 @@ export const AdmissionsPage: React.FC = () => {
 
   return (
     <div className="space-y-16 py-12">
+      <SEOHead
+        title="Apply for Residency | Made for More Recovery Housing"
+        description="Apply online for admission to Made for More Level II recovery residence in Chillicothe, Ohio. Review eligibility, admissions criteria, house expectations, and submit an application for Men's or Women's housing tracks."
+        canonicalPath="/admissions"
+        breadcrumbs={[
+          { name: "Home", item: "/" },
+          { name: "Admissions", item: "/admissions" },
+        ]}
+        keywords={[
+          "sober living application Chillicothe",
+          "recovery housing admission Ohio",
+          "apply for Made for More",
+          "sober home bed availability Ross County",
+          "men recovery house admission",
+          "women recovery house admission",
+        ]}
+      />
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-phoenix-600/20 border border-phoenix-500/30 text-xs font-semibold text-phoenix-400">

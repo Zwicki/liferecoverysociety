@@ -12,10 +12,28 @@ import {
   Award
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { SEOHead } from '../components/layout/SEOHead';
 
 export const AboutPage: React.FC = () => {
   return (
     <div className="space-y-20 py-12">
+      <SEOHead
+        title="About Our Mission, Vision & Biblical Model"
+        description="Learn how Life Recovery Society creates a replicable, self-sustaining Biblical ecosystem to rescue addicts, reconnect families, repair brokenness, and restore communities in Ohio."
+        canonicalPath="/about"
+        breadcrumbs={[
+          { name: "Home", item: "/" },
+          { name: "About", item: "/about" },
+        ]}
+        keywords={[
+          "about Life Recovery Society",
+          "Biblical recovery model",
+          "4 Rs rescue reconnect repair restore",
+          "Christian recovery residence Ohio",
+          "Rick Fannin recovery ministry",
+          "Chillicothe recovery leadership",
+        ]}
+      />
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-4">

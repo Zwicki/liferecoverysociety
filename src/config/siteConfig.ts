@@ -46,6 +46,20 @@ export interface SiteConfig {
     description: string;
     icon: string;
   }>;
+  analytics?: {
+    googleAnalyticsId: string;
+  };
+  seo?: {
+    defaultTitle: string;
+    defaultDescription: string;
+    keywords: string[];
+    geo: {
+      region: string;
+      placename: string;
+      position: string;
+      icbm: string;
+    };
+  };
 }
 
 export const siteConfig: SiteConfig = {
@@ -54,6 +68,37 @@ export const siteConfig: SiteConfig = {
   tagline: "Rescuing Addicts • Reconnecting Families • Repairing Brokenness • Restoring Communities",
   domain: "liferecoverysociety.org",
   url: "https://liferecoverysociety.org",
+
+  analytics: {
+    googleAnalyticsId:
+      (import.meta.env.VITE_GA_MEASUREMENT_ID as string) || "G-XXXXXXXXXX",
+  },
+
+  seo: {
+    defaultTitle: "Life Recovery Society | Level II Sober Living & Recovery Residence",
+    defaultDescription:
+      "Life Recovery Society operates 'Made for More' Level II NARR & Ohio Recovery Housing certified residences in Chillicothe, Ohio, along with Hope Dealers street outreach. Faith-based recovery, peer leadership, and flexible vocational opportunities in Ross County.",
+    keywords: [
+      "sober living Chillicothe Ohio",
+      "recovery housing Ross County",
+      "Level II recovery residence Ohio",
+      "Made for More recovery residence",
+      "Hope Dealers street outreach",
+      "faith-based sober living",
+      "NARR Level 2 certified",
+      "Ohio Recovery Housing certified",
+      "addiction recovery Chillicothe",
+      "substance use disorder peer support",
+      "men and women sober living Ohio",
+      "Life Recovery Society",
+    ],
+    geo: {
+      region: "US-OH",
+      placename: "Chillicothe, Ross County, Ohio",
+      position: "39.3331;-82.9824",
+      icbm: "39.3331, -82.9824",
+    },
+  },
   
   mission:
     "At Life Recovery Society, our mission is to help those struggling with addiction and mental health overcome barriers, provide a safe, sober, spiritual, homelike environment and a flexible way to earn an income, while inspiring, educating, and equipping them to develop a quality, meaningful, and purpose-filled life.",

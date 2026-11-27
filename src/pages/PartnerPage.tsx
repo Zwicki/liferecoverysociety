@@ -7,6 +7,7 @@ import {
   Send,
   Building2
 } from 'lucide-react';
+import { SEOHead } from '../components/layout/SEOHead';
 
 export const PartnerPage: React.FC = () => {
   const [partnerType, setPartnerType] = useState('church');
@@ -26,6 +27,22 @@ export const PartnerPage: React.FC = () => {
 
   return (
     <div className="space-y-20 py-12">
+      <SEOHead
+        title="Partner With Us | Churches, Employers, Donors & Mentors"
+        description="Partner with Life Recovery Society. Collaborative opportunities for churches, ethical employers, mental health providers, donors, and volunteer mentors in Ross County, Ohio."
+        canonicalPath="/partner"
+        breadcrumbs={[
+          { name: "Home", item: "/" },
+          { name: "Partner", item: "/partner" },
+        ]}
+        keywords={[
+          "partner with Life Recovery Society",
+          "church recovery partnership Chillicothe",
+          "second chance employer Ohio",
+          "recovery residence mentor",
+          "donate to addiction recovery Chillicothe",
+        ]}
+      />
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-xs font-semibold text-amber-400">
