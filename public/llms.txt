@@ -41,3 +41,4 @@ Life Recovery Society is an Ohio 501(c)(3) nonprofit organization operating reco
 - [Community Impact](https://liferecoverysociety.org/community-impact): Consolidated telemetry, live street prayer map, and service hours.
 - [Partner](https://liferecoverysociety.org/partner): Church partnerships, employer networks, and donations.
 - [Contact](https://liferecoverysociety.org/contact): Contact information and 24/7 crisis lines.
+- [Transparency](https://liferecoverysociety.org/transparency): Board-approved meeting summaries, approved minutes, and governing policies.

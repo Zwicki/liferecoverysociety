@@ -4,6 +4,9 @@
 
 [functions]
   directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # firebase-admin (gRPC / Google Cloud clients) must be shipped as a real node_module, not bundled.
+  external_node_modules = ["firebase-admin", "@google/genai"]
 
 # Default Security & Performance Headers
 [[headers]]
@@ -13,7 +16,20 @@
     X-Content-Type-Options = "nosniff"
     X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
+    Permissions-Policy = "camera=(), microphone=(self), geolocation=(self)"
+
+# Private board portal: never index, never cache
+[[headers]]
+  for = "/board/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/board"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
 
 # Cache-Control for Static Assets (Images, CSS, JS)
 [[headers]]

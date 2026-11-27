@@ -102,6 +102,16 @@ export const Footer: React.FC = () => {
                   Contact & Referrals
                 </Link>
               </li>
+              <li>
+                <Link to="/transparency" className="hover:text-phoenix-400 transition">
+                  Transparency & Governance
+                </Link>
+              </li>
+              <li>
+                <Link to="/board" className="text-slate-500 hover:text-phoenix-400 transition text-xs">
+                  Board Portal (members)
+                </Link>
+              </li>
             </ul>
           </div>
 

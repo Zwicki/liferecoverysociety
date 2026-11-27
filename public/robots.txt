@@ -4,6 +4,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /board
 
 # Explicitly welcome AI Search Crawlers & Generative Engine Optimization (GEO)
 User-agent: GPTBot
