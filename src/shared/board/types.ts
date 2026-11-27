@@ -127,6 +127,15 @@ export interface BoardDocument extends AuditFields {
   publishedItemId?: string;
 }
 
+export interface DocumentAttachment {
+  fileName: string;
+  contentType: string;
+  sizeBytes: number;
+  storagePath: string;
+  uploadedAt: TimestampLike;
+  uploadedBy: string;
+}
+
 export interface BoardDocumentVersion extends AuditFields {
   id?: string;
   documentId: string;
@@ -140,6 +149,7 @@ export interface BoardDocumentVersion extends AuditFields {
   importedBaseline: boolean;
   adoptedAt?: TimestampLike;
   effectiveDate?: string;
+  attachment?: DocumentAttachment;
 }
 
 export interface BoardDocumentSuggestion extends AuditFields {

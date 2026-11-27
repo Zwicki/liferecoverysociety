@@ -7,6 +7,8 @@ import { useOrgCollection } from '../hooks/useOrgQuery';
 import { DOC_TYPES, DOC_TYPE_LABELS, type DocType } from '../../shared/board/constants';
 import type { BoardDocument } from '../../shared/board/types';
 import { Alert, Badge, Button, Card, EmptyState, Field, inputCls, Modal, PageHeader, Spinner, useAction } from '../components/ui';
+import { DocumentBodyEditor } from '../components/DocumentBodyEditor';
+import { uploadDocumentAttachment } from '../utils/wordImport';
 
 const STATUS_COLOR: Record<BoardDocument['status'], 'green' | 'amber' | 'blue' | 'slate' | 'purple'> = {
   adopted: 'green',
@@ -34,6 +36,7 @@ export const DocumentsLibraryPage: React.FC = () => {
     adoptedAt: '',
     reviewCadenceMonths: 12,
   });
+  const [stagedFile, setStagedFile] = useState<File | null>(null);
 
   const filtered = useMemo(
     () =>
@@ -87,9 +90,13 @@ export const DocumentsLibraryPage: React.FC = () => {
         <form className="space-y-3" onSubmit={(e) => {
           e.preventDefault();
           void act.run(async () => {
-            const r = await boardFetch<{ documentId: string }>('board-documents?action=create', {
+            const r = await boardFetch<{ documentId: string; versionId: string }>('board-documents?action=create', {
               body: { ...form, adoptedAt: form.importedBaseline ? form.adoptedAt : undefined, policyNumber: form.policyNumber || undefined },
             });
+            if (stagedFile) {
+              await uploadDocumentAttachment({ documentId: r.documentId, versionId: r.versionId, file: stagedFile });
+            }
+            setStagedFile(null);
             setOpen(false);
             nav(`/board/documents/${r.documentId}`);
           });
@@ -105,8 +112,14 @@ export const DocumentsLibraryPage: React.FC = () => {
             <Field label="Review every (months)"><input type="number" min={1} max={60} className={inputCls} value={form.reviewCadenceMonths} onChange={(e) => setForm({ ...form, reviewCadenceMonths: Number(e.target.value) })} /></Field>
           </div>
           <Field label="Title"><input className={inputCls} required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></Field>
-          <Field label="Full text (Markdown or plain text)" hint="Paste the complete document. Headings can use # and ##.">
-            <textarea className={`${inputCls} font-mono text-xs h-64`} required value={form.initialBody} onChange={(e) => setForm({ ...form, initialBody: e.target.value })} />
+          <Field label="Document file & formatted text">
+            <DocumentBodyEditor
+              value={form.initialBody}
+              onChange={(initialBody) => setForm((f) => ({ ...f, initialBody }))}
+              stagedFile={stagedFile}
+              onStagedFileChange={setStagedFile}
+              onSuggestedTitle={(suggested) => setForm((f) => (f.title.trim() ? f : { ...f, title: suggested }))}
+            />
           </Field>
           <label className="flex items-center gap-2 text-sm text-slate-300">
             <input type="checkbox" checked={form.importedBaseline} onChange={(e) => setForm({ ...form, importedBaseline: e.target.checked })} />
@@ -115,7 +128,7 @@ export const DocumentsLibraryPage: React.FC = () => {
           {form.importedBaseline && (
             <Field label="Original adoption date"><input type="date" required className={inputCls} value={form.adoptedAt} onChange={(e) => setForm({ ...form, adoptedAt: e.target.value })} /></Field>
           )}
-          <Button type="submit" loading={act.busy}>Save document</Button>
+          <Button type="submit" loading={act.busy}>{stagedFile ? 'Save document & attach file' : 'Save document'}</Button>
         </form>
       </Modal>
     </div>

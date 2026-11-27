@@ -1,12 +1,15 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { diffWords } from 'diff';
-import { ArrowLeft, FileSignature, GitCompare, MessageSquarePlus, Sparkles, CheckCircle2, XCircle } from 'lucide-react';
+import { ArrowLeft, Download, ExternalLink, Eye, FileSignature, FileText, GitCompare, MessageSquarePlus, Paperclip, Sparkles, CheckCircle2, XCircle } from 'lucide-react';
 import { boardFetch } from '../api';
 import { useBoardSession } from '../hooks/useBoardSession';
 import { useOrgCollection, useOrgDoc } from '../hooks/useOrgQuery';
 import { DOC_TYPE_LABELS } from '../../shared/board/constants';
 import type { BoardDocument, BoardDocumentSuggestion, BoardDocumentVersion, BoardMember, BoardSignoff } from '../../shared/board/types';
+import { SimpleMarkdown } from '../../components/common/SimpleMarkdown';
+import { DocumentBodyEditor } from '../components/DocumentBodyEditor';
+import { formatFileSize, openDocumentAttachment, PDF_MIME, uploadDocumentAttachment } from '../utils/wordImport';
 import { Alert, Badge, Button, Card, EmptyState, Field, fmtDate, inputCls, Modal, Spinner, useAction } from '../components/ui';
 
 const VERSION_COLOR = { adopted: 'green', draft: 'slate', proposed: 'amber', superseded: 'slate' } as const;
@@ -37,6 +40,8 @@ export const DocumentDetailPage: React.FC = () => {
   const signoffs = useOrgCollection<BoardSignoff>('lrs_board_signoffs', { filters: [['versionId', doc.data?.currentVersionId || '__none__']], enabled: Boolean(doc.data?.currentVersionId) });
 
   const textRef = useRef<HTMLDivElement>(null);
+  const attachInputRef = useRef<HTMLInputElement>(null);
+  const [viewMode, setViewMode] = useState<'formatted' | 'suggest'>('formatted');
   const [selection, setSelection] = useState<{ text: string; start: number; end: number } | null>(null);
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [suggestForm, setSuggestForm] = useState({ suggestedText: '', rationale: '' });
@@ -44,6 +49,7 @@ export const DocumentDetailPage: React.FC = () => {
   const [editorOpen, setEditorOpen] = useState(false);
   const [editorBody, setEditorBody] = useState('');
   const [editorSummary, setEditorSummary] = useState('');
+  const [editorFile, setEditorFile] = useState<File | null>(null);
   const [signOpen, setSignOpen] = useState(false);
   const [adoptOpen, setAdoptOpen] = useState(false);
   const [adoptForm, setAdoptForm] = useState({ adoptedAt: new Date().toISOString().slice(0, 10), note: '' });
@@ -116,18 +122,74 @@ export const DocumentDetailPage: React.FC = () => {
               </>
             ) : (
               <>
-                {selected.status !== 'superseded' && session?.member && (
-                  <div className="flex items-center justify-between gap-2 mb-2 text-xs text-slate-400">
-                    <span>Select any passage to suggest an edit.</span>
+                {selected.attachment && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3 rounded-lg bg-slate-950 border border-slate-800 px-3 py-2.5 text-xs">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <FileText className="w-4 h-4 text-amber-400 shrink-0" />
+                      <div className="min-w-0">
+                        <div className="text-white font-medium truncate">{selected.attachment.fileName}</div>
+                        <div className="text-slate-500">Original attached file · {formatFileSize(selected.attachment.sizeBytes)}</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {selected.attachment.contentType === PDF_MIME && (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          loading={act.busy}
+                          onClick={() => act.run(() => openDocumentAttachment({ documentId: documentId!, versionId: selected.id!, inline: true }))}
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" /> View PDF
+                        </Button>
+                      )}
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        loading={act.busy}
+                        onClick={() => act.run(() => openDocumentAttachment({ documentId: documentId!, versionId: selected.id!, inline: false }))}
+                      >
+                        <Download className="w-3.5 h-3.5" /> Download
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-slate-400">
+                  <div className="flex items-center rounded-md bg-slate-950 border border-slate-800 p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => { setViewMode('formatted'); setSelection(null); }}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded ${viewMode === 'formatted' ? 'bg-amber-500 text-slate-950 font-semibold' : 'text-slate-400 hover:text-white'}`}
+                    >
+                      <Eye className="w-3 h-3" /> Formatted view
+                    </button>
+                    {selected.status !== 'superseded' && session?.member && (
+                      <button
+                        type="button"
+                        onClick={() => setViewMode('suggest')}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded ${viewMode === 'suggest' ? 'bg-amber-500 text-slate-950 font-semibold' : 'text-slate-400 hover:text-white'}`}
+                      >
+                        <MessageSquarePlus className="w-3 h-3" /> Select text to suggest edit
+                      </button>
+                    )}
+                  </div>
+                  {viewMode === 'suggest' && selected.status !== 'superseded' && session?.member && (
                     <Button size="sm" variant="secondary" disabled={!selection} onClick={() => { setSuggestForm({ suggestedText: selection?.text || '', rationale: '' }); setSuggestOpen(true); }}>
                       <MessageSquarePlus className="w-3.5 h-3.5" /> Suggest edit
                     </Button>
+                  )}
+                </div>
+
+                {viewMode === 'formatted' ? (
+                  <div className="text-sm text-slate-200 bg-slate-950 border border-slate-800 rounded-lg p-5 max-h-[65vh] overflow-y-auto">
+                    <SimpleMarkdown text={selected.bodyMarkdown} />
+                  </div>
+                ) : (
+                  <div ref={textRef} onMouseUp={captureSelection} onKeyUp={captureSelection}
+                    className="whitespace-pre-wrap text-sm leading-relaxed font-serif text-slate-200 bg-slate-950 border border-slate-800 rounded-lg p-4 max-h-[65vh] overflow-y-auto selection:bg-amber-500/40">
+                    {selected.bodyMarkdown}
                   </div>
                 )}
-                <div ref={textRef} onMouseUp={captureSelection} onKeyUp={captureSelection}
-                  className="whitespace-pre-wrap text-sm leading-relaxed font-serif text-slate-200 bg-slate-950 border border-slate-800 rounded-lg p-4 max-h-[60vh] overflow-y-auto selection:bg-amber-500/40">
-                  {selected.bodyMarkdown}
-                </div>
                 <p className="text-[11px] text-slate-500 mt-2">Fingerprint (SHA-256): {selected.bodySha256.slice(0, 16)}… · {selected.changeSummary}</p>
               </>
             )}
@@ -135,8 +197,26 @@ export const DocumentDetailPage: React.FC = () => {
 
           {isOfficer && selected && d.status !== 'retired' && (
             <Card title="Officer actions">
+              <input
+                ref={attachInputRef}
+                type="file"
+                accept=".docx,.doc,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,application/pdf"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  e.target.value = '';
+                  if (!f || !selected.id) return;
+                  void act.run(
+                    () => uploadDocumentAttachment({ documentId: documentId!, versionId: selected.id!, file: f }),
+                    `Attached "${f.name}" to v${selected.versionNumber}.`
+                  );
+                }}
+              />
               <div className="flex flex-wrap gap-2">
-                <Button variant="secondary" onClick={() => { setEditorBody(selected.bodyMarkdown); setEditorSummary(''); setEditorOpen(true); }}>Draft new version</Button>
+                <Button variant="secondary" onClick={() => { setEditorBody(selected.bodyMarkdown); setEditorSummary(''); setEditorFile(null); setEditorOpen(true); }}>Draft new version</Button>
+                <Button variant="secondary" loading={act.busy} onClick={() => attachInputRef.current?.click()}>
+                  <Paperclip className="w-4 h-4" /> {selected.attachment ? 'Replace Word / PDF' : 'Attach Word / PDF'}
+                </Button>
                 {['draft', 'proposed'].includes(selected.status) && <Button variant="secondary" loading={act.busy} onClick={() => post('open-review', { versionId: selected.id }, 'Members notified to review and suggest edits.')}>Request member review</Button>}
                 {selected.status === 'draft' && <Button variant="secondary" loading={act.busy} onClick={() => post('propose', { versionId: selected.id }, 'Version proposed. Create an "Adopt policy" motion to vote on it.')}>Propose for adoption</Button>}
                 {['draft', 'proposed'].includes(selected.status) && session?.org?.ai.enabled && (
@@ -253,13 +333,25 @@ export const DocumentDetailPage: React.FC = () => {
           e.preventDefault();
           void act.run(async () => {
             const r = await boardFetch<{ versionId: string }>('board-documents?action=new-version', { body: { documentId, basedOnVersionId: selected!.id, bodyMarkdown: editorBody, changeSummary: editorSummary } });
+            if (editorFile) {
+              await uploadDocumentAttachment({ documentId: documentId!, versionId: r.versionId, file: editorFile });
+            }
+            setEditorFile(null);
             setEditorOpen(false);
             setSelectedId(r.versionId);
           }, 'New draft version saved.');
         }}>
           <Field label="Summary of changes"><input className={inputCls} required value={editorSummary} onChange={(e) => setEditorSummary(e.target.value)} /></Field>
-          <Field label="Full text"><textarea className={`${inputCls} font-mono text-xs h-96`} value={editorBody} onChange={(e) => setEditorBody(e.target.value)} /></Field>
-          <Button type="submit" loading={act.busy}>Save draft version</Button>
+          <Field label="Document file & formatted text">
+            <DocumentBodyEditor
+              value={editorBody}
+              onChange={setEditorBody}
+              stagedFile={editorFile}
+              onStagedFileChange={setEditorFile}
+              heightClass="h-80"
+            />
+          </Field>
+          <Button type="submit" loading={act.busy}>{editorFile ? 'Save draft version & attach file' : 'Save draft version'}</Button>
         </form>
       </Modal>
 

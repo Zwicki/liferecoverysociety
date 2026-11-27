@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "tsc --noEmit && tsc -p tsconfig.functions.json --noEmit && node scripts/run-tests.cjs",
     "typecheck:functions": "tsc -p tsconfig.functions.json"
   },
   "dependencies": {
@@ -20,14 +20,17 @@
     "firebase-admin": "^13.10.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.16.0",
+    "mammoth": "^1.13.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-leaflet": "^4.2.1",
-    "react-router-dom": "^6.28.0"
+    "react-router-dom": "^6.28.0",
+    "turndown": "^7.2.5"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
+    "@types/turndown": "^5.0.6",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",

@@ -12,18 +12,30 @@ import type { BoardDocument, BoardDocumentSuggestion, BoardDocumentVersion } fro
 import { CHAIR_OR_ADMIN, OFFICERS, requireBoardAuth } from '../lib/board/auth';
 import { actorFromContext, openAudit } from '../lib/board/audit';
 import { applySuggestionsToBody, bodyHash, stageAdoptVersion } from '../lib/board/documents';
-import { boardCollection, boardDoc, newAuditFields, runBoardTransaction, touchFields } from '../lib/board/firebaseAdmin';
+import { boardBucket, boardCollection, boardDoc, newAuditFields, runBoardTransaction, Timestamp, touchFields } from '../lib/board/firebaseAdmin';
 import { badRequest, boardHandler, conflict, getAction, getClientMeta, json, notFound, readJson } from '../lib/board/http';
 import { activeMembers, notify, recipientsFromMembers } from '../lib/board/notify';
 import { getOrg, governanceOf } from '../lib/board/common';
+
+const MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024;
+const ALLOWED_ATTACHMENT_TYPES: Record<string, string> = {
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
+  'application/msword': 'doc',
+  'application/pdf': 'pdf',
+};
 
 export default boardHandler(async (req, { ip }) => {
   if (req.method !== 'POST') throw badRequest('Use POST.');
   const action = getAction(req);
   const body = await readJson(req, 600_000);
   const meta = await getClientMeta(req, ip);
-  const needsChair = action === 'retire' || action === 'record-adoption';
-  const ctx = await requireBoardAuth(req, body.organizationId, { roles: needsChair ? CHAIR_OR_ADMIN : OFFICERS });
+  const allowedRoles =
+    action === 'attachment-download-url'
+      ? undefined
+      : action === 'retire' || action === 'record-adoption'
+      ? CHAIR_OR_ADMIN
+      : OFFICERS;
+  const ctx = await requireBoardAuth(req, body.organizationId, allowedRoles ? { roles: allowedRoles } : {});
   const actor = actorFromContext(ctx, meta);
   const orgId = ctx.organizationId;
 
@@ -235,6 +247,88 @@ export default boardHandler(async (req, { ip }) => {
       audit.flush();
     });
     return json(req, { updated: true });
+  }
+
+  if (action === 'attachment-upload-url') {
+    const versionId = assertDocId(body.versionId, 'versionId');
+    const fileName = assertNonEmptyString(body.fileName, 'fileName', 200);
+    const contentType = assertNonEmptyString(body.contentType, 'contentType', 120).split(';')[0].toLowerCase();
+    const ext = ALLOWED_ATTACHMENT_TYPES[contentType];
+    if (!ext) throw badRequest('Only Word (.docx, .doc) and PDF (.pdf) files are supported.');
+    const sizeBytes = assertInt(body.sizeBytes, 'sizeBytes', 1, MAX_ATTACHMENT_BYTES);
+    await runBoardTransaction(async (tx) => {
+      const { doc } = await loadDocAndVersion(tx, documentId, versionId);
+      if (doc.status === 'retired') throw conflict('This document is retired.');
+    });
+    const storagePath = `lrs_board_docs/${orgId}/${documentId}/${versionId}/original.${ext}`;
+    const expires = Date.now() + 15 * 60 * 1000;
+    const [url] = await boardBucket().file(storagePath).getSignedUrl({
+      version: 'v4',
+      action: 'write',
+      expires,
+      contentType,
+    });
+    return json(req, { url, storagePath, contentType, fileName, expiresAt: new Date(expires).toISOString() });
+  }
+
+  if (action === 'attachment-confirm') {
+    const versionId = assertDocId(body.versionId, 'versionId');
+    const fileName = assertNonEmptyString(body.fileName, 'fileName', 200);
+    const contentType = assertNonEmptyString(body.contentType, 'contentType', 120).split(';')[0].toLowerCase();
+    if (!ALLOWED_ATTACHMENT_TYPES[contentType]) throw badRequest('Unsupported file type.');
+    const storagePath = assertNonEmptyString(body.storagePath, 'storagePath', 300);
+    const expectedPrefix = `lrs_board_docs/${orgId}/${documentId}/${versionId}/`;
+    if (!storagePath.startsWith(expectedPrefix) || storagePath.includes('..')) {
+      throw badRequest('Invalid attachment path.');
+    }
+    const file = boardBucket().file(storagePath);
+    const [exists] = await file.exists();
+    if (!exists) throw conflict('The file upload did not complete. Please try again.');
+    const [metadata] = await file.getMetadata();
+    const sizeBytes = Number(metadata.size || 0);
+    if (sizeBytes <= 0 || sizeBytes > MAX_ATTACHMENT_BYTES) throw badRequest('Uploaded file size is invalid.');
+    const attachment = {
+      fileName,
+      contentType,
+      sizeBytes,
+      storagePath,
+      uploadedAt: Timestamp.now(),
+      uploadedBy: ctx.uid,
+    };
+    await runBoardTransaction(async (tx) => {
+      const audit = await openAudit(tx, orgId, actor);
+      const { doc, version } = await loadDocAndVersion(tx, documentId, versionId);
+      tx.update(boardDoc('lrs_board_document_versions', versionId), {
+        attachment,
+        ...touchFields(ctx.uid),
+      });
+      await audit.log({
+        action: 'document.attachment.upload',
+        targetCollection: 'lrs_board_document_versions',
+        targetId: versionId,
+        summary: `Attached "${fileName}" (${Math.max(1, Math.round(sizeBytes / 1024))} KB) to "${doc.title}" v${version!.versionNumber}.`,
+      });
+      audit.flush();
+    });
+    return json(req, { attachment });
+  }
+
+  if (action === 'attachment-download-url') {
+    const versionId = assertDocId(body.versionId, 'versionId');
+    const inline = body.inline === true;
+    const { version } = await runBoardTransaction((tx) => loadDocAndVersion(tx, documentId, versionId));
+    const att = version?.attachment;
+    if (!att?.storagePath) throw notFound('This version does not have an attached file.');
+    const safeFileName = att.fileName.replace(/["\\\r\n]/g, '_');
+    const expires = Date.now() + 15 * 60 * 1000;
+    const [url] = await boardBucket().file(att.storagePath).getSignedUrl({
+      version: 'v4',
+      action: 'read',
+      expires,
+      responseDisposition: `${inline ? 'inline' : 'attachment'}; filename="${safeFileName}"`,
+      responseType: att.contentType,
+    });
+    return json(req, { url, fileName: att.fileName, contentType: att.contentType });
   }
 
   if (action === 'retire') {
