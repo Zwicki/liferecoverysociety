@@ -2,11 +2,13 @@
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  # firebase-admin 14 / @google/genai 3 require Node >= 22; match local dev (Node 24)
+  NODE_VERSION = "24"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  # firebase-admin (gRPC / Google Cloud clients) must be shipped as a real node_module, not bundled.
-  external_node_modules = ["firebase-admin", "@google/genai"]
 
 # Default Security & Performance Headers
 [[headers]]
