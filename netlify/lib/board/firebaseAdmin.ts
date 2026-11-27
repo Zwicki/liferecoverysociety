@@ -49,7 +49,9 @@ function getAdminApp(): App {
       'Board portal server is not configured yet (missing FIREBASE_CLIENT_EMAIL / FIREBASE_PRIVATE_KEY in Netlify environment variables).'
     );
   }
-  const privateKey = rawKey.includes('\\n') ? rawKey.replace(/\\n/g, '\n') : rawKey;
+  // Accept the PEM directly (with real or escaped newlines) or base64-encoded PEM.
+  const pem = rawKey.includes('BEGIN') ? rawKey : Buffer.from(rawKey.trim(), 'base64').toString('utf8');
+  const privateKey = pem.includes('\\n') ? pem.replace(/\\n/g, '\n') : pem;
   cachedApp = initializeApp(
     {
       credential: cert({ projectId, clientEmail, privateKey }),
