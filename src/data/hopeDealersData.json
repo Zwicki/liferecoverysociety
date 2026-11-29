@@ -6,11 +6,9 @@
       "startTime": "2026-11-16T21:47:44.251Z",
       "endTime": "2026-11-16T22:15:56.360Z",
       "durationMinutes": 60,
-      "recorderName": "Rick Fannin",
-      "recorderEmail": "RFannin25@gmail.com",
+      "recorderName": "Hope Dealers Outreach Team",
       "groupMembers": [
-        "Rick Fannin",
-        "Christy Fay"
+        "Hope Dealers Team"
       ],
       "groupSize": 2,
       "volunteerHours": 2,
@@ -65,13 +63,9 @@
       "startTime": "2026-11-15T14:00:00.000Z",
       "endTime": "2026-11-15T15:30:00.000Z",
       "durationMinutes": 90,
-      "recorderName": "Rick Fannin",
-      "recorderEmail": "RFannin25@gmail.com",
+      "recorderName": "Hope Dealers Outreach Team",
       "groupMembers": [
-        "Rick Fannin",
-        "Adrean Gam",
-        "Johnathon Makni",
-        "Doug Eastes"
+        "Hope Dealers Team"
       ],
       "groupSize": 4,
       "volunteerHours": 6,
@@ -162,11 +156,9 @@
       "startTime": "2026-11-15T14:00:00.000Z",
       "endTime": "2026-11-15T15:30:00.000Z",
       "durationMinutes": 90,
-      "recorderName": "Rick Fannin",
-      "recorderEmail": "RFannin25@gmail.com",
+      "recorderName": "Hope Dealers Outreach Team",
       "groupMembers": [
-        "Rick Fannin",
-        "Pastor John Hocker"
+        "Hope Dealers Team"
       ],
       "groupSize": 2,
       "volunteerHours": 3,
@@ -250,11 +242,9 @@
       "startTime": "2026-11-14T14:00:00.000Z",
       "endTime": "2026-11-14T15:30:00.000Z",
       "durationMinutes": 90,
-      "recorderName": "Rick Fannin",
-      "recorderEmail": "RFannin25@gmail.com",
+      "recorderName": "Hope Dealers Outreach Team",
       "groupMembers": [
-        "Rick Fannin",
-        "Pastor John Hocker"
+        "Hope Dealers Team"
       ],
       "groupSize": 2,
       "volunteerHours": 3,
@@ -321,11 +311,9 @@
       "startTime": "2026-10-29T14:00:00.000Z",
       "endTime": "2026-10-29T15:30:00.000Z",
       "durationMinutes": 90,
-      "recorderName": "Rick Fannin",
-      "recorderEmail": "RFannin25@gmail.com",
+      "recorderName": "Hope Dealers Outreach Team",
       "groupMembers": [
-        "Rick Fannin",
-        "Pastor John Hocker"
+        "Hope Dealers Team"
       ],
       "groupSize": 2,
       "volunteerHours": 3,
@@ -398,14 +386,14 @@
       "lat": 39.33277,
       "lng": -82.95615,
       "streetName": "Madison Avenue",
-      "firstName": "Myles and his daugher",
+      "firstName": "Group of Neighbors",
       "peopleCount": 2,
-      "description": "Prayed for a father and daughter for God to open doors for him and his career and blessings on their family.",
+      "description": "Prayed together and offered encouragement.",
       "type": "prayer",
       "needCategories": [],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": true,
@@ -419,16 +407,16 @@
       "lat": 39.337584,
       "lng": -83.001666,
       "streetName": "Mill Street",
-      "firstName": "Friend (Anonymous)",
+      "firstName": "Community Neighbor",
       "peopleCount": 1,
-      "description": "Connected Friend (Anonymous) (1 person) with community resources and prayed together.",
+      "description": "Connected neighbor with community support resources.",
       "type": "service",
       "needCategories": [
         "detox_recovery"
       ],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": true,
@@ -442,14 +430,14 @@
       "lat": 39.333305,
       "lng": -82.964357,
       "streetName": "South Brownell Street",
-      "firstName": "Group of 5 Family Members",
+      "firstName": "Group of Neighbors",
       "peopleCount": 5,
-      "description": "Prayed with a group of 5 family members for God's to open doors for them, bless family, relationship, and home.",
+      "description": "Prayed together and offered encouragement.",
       "type": "prayer",
       "needCategories": [],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": true,
@@ -463,16 +451,16 @@
       "lat": 39.338439,
       "lng": -82.98178,
       "streetName": "Enderlin Circle, Chillicothe, OH 45601",
-      "firstName": "6 Anonymous Individuals in Recovery",
+      "firstName": "Group of Neighbors",
       "peopleCount": 6,
-      "description": "Linked 6 people in recovery with a hot meal.",
+      "description": "Prayed together and provided community resource linkage.",
       "type": "both",
       "needCategories": [
         "food_water"
       ],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": true,
@@ -485,17 +473,17 @@
       "timestamp": "2026-11-16T09:28:37.895Z",
       "lat": 39.337739,
       "lng": -83.001913,
-      "streetName": "637 Central Center",
-      "firstName": "Friend (Anonymous)",
+      "streetName": "Central Center",
+      "firstName": "Community Neighbor",
       "peopleCount": 1,
-      "description": "Currently in a psychotic episode, contacted the mobile crisis unit for onsite assessment and support, provided a list of community services, and a safety plan.",
+      "description": "Connected neighbor with community support resources.",
       "type": "service",
       "needCategories": [
         "crisis_support"
       ],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": true,
@@ -509,14 +497,14 @@
       "lat": 39.3378,
       "lng": -83.001913,
       "streetName": "Mill Street",
-      "firstName": "Friend (Anonymous)",
+      "firstName": "Community Neighbor",
       "peopleCount": 1,
-      "description": "Currently homeless and provided a list of all appartments and landloards in Chillicothe.",
+      "description": "Connected neighbor with community support resources.",
       "type": "service",
       "needCategories": [],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": true,
@@ -530,18 +518,18 @@
       "lat": 39.335976,
       "lng": -82.964351,
       "streetName": "East Main Street",
-      "firstName": "Shakita",
+      "firstName": "Community Neighbor",
       "peopleCount": 1,
-      "description": "Prayed for peace with the passing of her mother, prayed for God's protection as she is homeless, prayed for God to open doors for her in finding a rehab facility, and linked her with a list of resources for possible rehabs and shelters.",
+      "description": "Prayed together and provided community resource linkage.",
       "type": "both",
       "needCategories": [
         "medical_mental",
         "detox_recovery",
         "shelter_housing"
       ],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": false,
@@ -556,14 +544,14 @@
       "lat": 39.334346,
       "lng": -82.95478,
       "streetName": "Gilmore Street",
-      "firstName": "Scott and Wife",
+      "firstName": "Group of Neighbors",
       "peopleCount": 2,
-      "description": "For healing for Scott and blessings for recovery of the community.",
+      "description": "Prayed together and offered encouragement.",
       "type": "prayer",
       "needCategories": [],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "updatedAt": "2026-11-19T15:35:50.972Z",
@@ -576,14 +564,14 @@
       "lat": 39.337306,
       "lng": -82.963984,
       "streetName": "North Watt Street",
-      "firstName": "Group of 2 Friends",
+      "firstName": "Group of Neighbors",
       "peopleCount": 2,
-      "description": "For continued blessings for their friends and family",
+      "description": "Prayed together and offered encouragement.",
       "type": "prayer",
       "needCategories": [],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": false,
@@ -598,17 +586,14 @@
       "lat": 39.33626,
       "lng": -82.9665,
       "streetName": "North Rose Street",
-      "firstName": "Husband and Wife",
+      "firstName": "Group of Neighbors",
       "peopleCount": 2,
-      "description": "Prayed for blessings on this couple, their marriage, and their home.",
+      "description": "Prayed together and offered encouragement.",
       "type": "prayer",
       "needCategories": [],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin",
-        "Adrean Gam",
-        "Johnathon Makni",
-        "Doug Eastes"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": false,
@@ -623,17 +608,14 @@
       "lat": 39.336872,
       "lng": -82.967289,
       "streetName": "E 2nd Street",
-      "firstName": "Anonymous Mother",
+      "firstName": "Community Neighbor",
       "peopleCount": 1,
-      "description": "Prayed for blessing on this mother, her children, and the home.",
+      "description": "Prayed together and offered encouragement.",
       "type": "prayer",
       "needCategories": [],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin",
-        "Adrean Gam",
-        "Johnathon Makni",
-        "Doug Eastes"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": true,
@@ -647,20 +629,17 @@
       "lat": 39.337235,
       "lng": -83.001816,
       "streetName": "Central Center",
-      "firstName": "Shakita",
+      "firstName": "Community Neighbor",
       "peopleCount": 1,
-      "description": "Prayed for peace with the passing of her mother, and for God to open doors for detox, provided a list of detox / impatient providers.",
+      "description": "Prayed together and provided community resource linkage.",
       "type": "both",
       "needCategories": [
         "detox_recovery",
         "medical_mental"
       ],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin",
-        "Adrean Gam",
-        "Johnathon Makni",
-        "Doug Eastes"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": true,
@@ -674,17 +653,16 @@
       "lat": 39.337872,
       "lng": -82.960626,
       "streetName": "East 2nd Street",
-      "firstName": "Kennedy and her mom",
-      "peopleCount": 1,
-      "description": "Read for peace in her household and healing in their families relationships",
+      "firstName": "Group of Neighbors",
+      "peopleCount": 2,
+      "description": "Prayed together and provided community resource linkage.",
       "type": "both",
       "needCategories": [
         "medical_mental"
       ],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin",
-        "Christy Fay"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": false,
@@ -699,13 +677,13 @@
       "lat": 39.33174,
       "lng": -82.95914,
       "streetName": "Adams Avenue",
-      "firstName": "Susan",
-      "description": "Prayed with Susan for healing in her leg.",
+      "firstName": "Community Neighbor",
+      "description": "Prayed together and offered encouragement.",
       "type": "prayer",
       "needCategories": [],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "updatedAt": "2026-11-16T22:48:53.675Z"
@@ -717,14 +695,14 @@
       "lat": 39.32872,
       "lng": -82.97677,
       "streetName": "East 7th Street",
-      "firstName": "Brandon",
+      "firstName": "Community Neighbor",
       "peopleCount": 1,
-      "description": "Loss of leg, prayers for a family member.",
+      "description": "Prayed together and offered encouragement.",
       "type": "prayer",
       "needCategories": [],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": true,
@@ -738,14 +716,14 @@
       "lat": 39.33513,
       "lng": -82.95466,
       "streetName": "Fleet Street",
-      "firstName": "Pete and his daughter",
+      "firstName": "Group of Neighbors",
       "peopleCount": 2,
-      "description": "Prayed for peace and healing heading into Pete's surgery, and prayed for God's continued blessing and direction in his daughter's recovery journey.",
+      "description": "Prayed together and offered encouragement.",
       "type": "prayer",
       "needCategories": [],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "updatedAt": "2026-11-16T12:01:34.147Z"
@@ -757,18 +735,18 @@
       "lat": 39.336319,
       "lng": -82.970711,
       "streetName": "East 2nd Street",
-      "firstName": "Friend (Anonymous)",
+      "firstName": "Community Neighbor",
       "peopleCount": 1,
-      "description": "Male in a mental health crisis, Narcan deployed, police & EMS dispatched, prayed for individual, provided addiction recovery and mental health referral.",
+      "description": "Prayed together and provided community resource linkage.",
       "type": "both",
       "needCategories": [
         "crisis_support",
         "detox_recovery",
         "medical_mental"
       ],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": true,
@@ -781,17 +759,17 @@
       "timestamp": "2026-10-02T09:32:48.491Z",
       "lat": 39.336138,
       "lng": -82.967491,
-      "streetName": "29 North McArthur Street",
-      "firstName": "Crystal",
+      "streetName": "North McArthur Street",
+      "firstName": "Community Neighbor",
       "peopleCount": 1,
-      "description": "A female had overdosed in the alley, Narcan was deployed, and we prayed for God to help her find her way into recovery.",
+      "description": "Prayed together and provided community resource linkage.",
       "type": "both",
       "needCategories": [
         "crisis_support"
       ],
-      "loggedByRecorder": "Rick Fannin",
+      "loggedByRecorder": "Hope Dealers Team",
       "groupMembers": [
-        "Rick Fannin"
+        "Hope Dealers Team"
       ],
       "syncStatus": "synced",
       "manuallyRelocated": true,

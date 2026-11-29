@@ -190,7 +190,7 @@ export const ImpactReportPublisher: React.FC<ImpactReportPublisherProps> = ({
       `--- RESIDENT & COMMUNITY SERVICES (PUSH FOR RECOVERY) ---\n` +
       `👥 ${stats.uniqueCommunityMembers} External Community Members Supported (100% Non-Resident Outreach)\n` +
       `📈 ${filteredServices.length} Intensive 1-on-1 Coaching & Recovery Sessions (${stats.directServiceHours} Direct Hrs)\n` +
-      `🏠 Made for More Level II Sober Living (190 Caldwell, Chillicothe, OH)\n\n` +
+      `🏠 Made for More Level II Sober Living (Chillicothe, OH)\n\n` +
       `🌐 Learn more: https://liferecoverysociety.org\n` +
       `🤝 Ross County Resource Directory: https://chillicothecommunityresources.com`;
   }, [stats, periodLabel, filteredServices.length]);
@@ -370,7 +370,7 @@ export const ImpactReportPublisher: React.FC<ImpactReportPublisherProps> = ({
                 <div><span className="text-slate-400 print:text-gray-600">Volunteer Hours:</span> <strong className="text-indigo-400 print:text-indigo-700">{stats.residentServiceVolHours} hrs</strong></div>
                 <div><span className="text-slate-400 print:text-gray-600">Community Served:</span> <strong className="text-white print:text-black">{stats.uniqueCommunityMembers} people</strong></div>
                 <div><span className="text-slate-400 print:text-gray-600">Outreach Reach:</span> <strong className="text-emerald-400 print:text-emerald-700">100% Non-Resident</strong></div>
-                <div><span className="text-slate-400 print:text-gray-600">House Beds:</span> <strong className="text-white print:text-black">190 Caldwell (8 beds)</strong></div>
+                <div><span className="text-slate-400 print:text-gray-600">House Beds:</span> <strong className="text-white print:text-black">Made for More ({houses.reduce((sum, h) => sum + h.capacityBeds, 0)} beds)</strong></div>
               </div>
             </div>
           </div>
