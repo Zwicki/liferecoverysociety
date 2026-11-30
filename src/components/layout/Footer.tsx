@@ -198,7 +198,13 @@ export const Footer: React.FC = () => {
           <div>
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved. Operating in compliance with NARR Standard 3.0 and Ohio Recovery Housing (ORH) Level II guidelines.
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-5">
+            <Link to="/privacy-policy" className="hover:text-phoenix-400 transition">
+              Privacy Policy
+            </Link>
+            <Link to="/terms-and-conditions" className="hover:text-phoenix-400 transition">
+              Terms &amp; Conditions
+            </Link>
             <span>Domain: <strong className="text-slate-300">{siteConfig.domain}</strong></span>
             <span>Made with <Heart className="w-3 h-3 inline text-red-500 mx-0.5 fill-red-500" /> for Recovery</span>
           </div>

@@ -10,6 +10,8 @@ import { AdmissionsPage } from './pages/AdmissionsPage';
 import { PartnerPage } from './pages/PartnerPage';
 import { ContactPage } from './pages/ContactPage';
 import { TransparencyPage } from './pages/TransparencyPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { TermsAndConditionsPage } from './pages/TermsAndConditionsPage';
 import { initGA, trackPageView } from './utils/analytics';
 
 // Board portal is a separate lazy chunk: public visitors never download board code or the Firebase SDK.
@@ -41,6 +43,10 @@ const PublicShell: React.FC = () => (
         <Route path="/partner" element={<PartnerPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/transparency" element={<TransparencyPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/privacy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms-and-conditions" element={<TermsAndConditionsPage />} />
+        <Route path="/terms" element={<TermsAndConditionsPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
     </main>
