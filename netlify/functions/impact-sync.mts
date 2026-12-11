@@ -466,6 +466,23 @@ function normalizeResidenceHouse(h: any) {
   const safeName = scrubStreetLine(h.name, defaultHouseName);
   const active = h.active ?? true;
 
+  const capacityBeds = Number(h.capacityBeds ?? h.bedCapacity) || 5;
+  const currentResidents = Math.max(
+    Number(h.currentResidents ?? 0) || 0,
+    Number(h.occupiedBeds ?? 0) || 0,
+    Number(h.currentOccupancy ?? 0) || 0
+  );
+  const availableBeds =
+    typeof h.availableBeds === "number" && Number.isFinite(h.availableBeds)
+      ? Math.max(0, h.availableBeds)
+      : Math.max(0, capacityBeds - currentResidents);
+  const occupancyPercent =
+    typeof h.occupancyPercent === "number" && Number.isFinite(h.occupancyPercent)
+      ? Math.max(0, Math.min(100, Math.round(h.occupancyPercent)))
+      : capacityBeds > 0
+      ? Math.round((currentResidents / capacityBeds) * 100)
+      : 0;
+
   return {
     id: String(h.id || ""),
     name: safeName,
@@ -479,12 +496,12 @@ function normalizeResidenceHouse(h: any) {
     address: safeAddress,
     city: scrubStreetLine(h.city, "Chillicothe"),
     state: redactFreeTextPii(h.state, "OH"),
-    capacityBeds: Number(h.capacityBeds ?? h.bedCapacity) || 6,
-    currentResidents: Math.max(
-      Number(h.currentResidents ?? 0) || 0,
-      Number(h.occupiedBeds ?? 0) || 0,
-      Number(h.currentOccupancy ?? 0) || 0
-    ),
+    capacityBeds,
+    occupiedBeds: currentResidents,
+    availableBeds,
+    occupancyPercent,
+    roomsCount: Number(h.roomsCount ?? 0) || 0,
+    currentResidents,
     active,
     notes:
       active === false

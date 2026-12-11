@@ -1,19 +1,105 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ShieldCheck, 
-  Users, 
-  Briefcase, 
-  CheckCircle2, 
-  Clock, 
-  Sparkles, 
+import {
+  ShieldCheck,
+  Users,
+  Briefcase,
+  CheckCircle2,
+  Clock,
+  Sparkles,
   ArrowRight,
-  Shield
+  Shield,
+  BedDouble,
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { SEOHead } from '../components/layout/SEOHead';
 
+interface LiveHouseOccupancy {
+  name: string;
+  capacityBeds: number;
+  occupiedBeds: number;
+  availableBeds: number;
+  occupancyPercent: number;
+  roomsCount?: number;
+}
+
+function extractMensHouse(houses: any[]): LiveHouseOccupancy | null {
+  if (!Array.isArray(houses) || houses.length === 0) return null;
+  const match =
+    houses.find((h) => {
+      const n = String(h?.name || '').toLowerCase();
+      return n.includes('mens') || n.includes("men's") || (n.includes('made for more') && !n.includes('women'));
+    }) ||
+    houses.find((h) => {
+      const g = String(h?.gender || '').toLowerCase();
+      return g === 'men' || g === 'mens' || g === 'male';
+    }) ||
+    houses[0];
+  if (!match) return null;
+  const capacityBeds = Number(match.capacityBeds ?? match.bedCapacity ?? 0);
+  const occupiedBeds = Number(match.occupiedBeds ?? match.currentResidents ?? 0);
+  const availableBeds =
+    typeof match.availableBeds === 'number'
+      ? Math.max(0, match.availableBeds)
+      : Math.max(0, capacityBeds - occupiedBeds);
+  const occupancyPercent =
+    typeof match.occupancyPercent === 'number'
+      ? match.occupancyPercent
+      : capacityBeds > 0
+      ? Math.round((occupiedBeds / capacityBeds) * 100)
+      : 0;
+  return {
+    name: String(match.name || 'Mens Made for More House'),
+    capacityBeds,
+    occupiedBeds,
+    availableBeds,
+    occupancyPercent,
+    roomsCount: Number(match.roomsCount ?? 0) || undefined,
+  };
+}
+
 export const MadeForMorePage: React.FC = () => {
+  const [mensOccupancy, setMensOccupancy] = useState<LiveHouseOccupancy | null>(null);
+  const [loadingOccupancy, setLoadingOccupancy] = useState<boolean>(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        // Primary: live PUSH for Recovery zero-PHI occupancy endpoint
+        const res = await fetch('https://pushforrecovery.com/api/public/sober-living/impact');
+        if (res.ok) {
+          const data = await res.json();
+          const house = extractMensHouse(data?.houses || data?.residences || []);
+          if (!cancelled && house && house.capacityBeds > 0) {
+            setMensOccupancy(house);
+            setLoadingOccupancy(false);
+            return;
+          }
+        }
+      } catch {
+        // Fallback to LRS impact-sync below
+      }
+      try {
+        const res2 = await fetch('/api/impact-sync');
+        if (res2.ok) {
+          const data2 = await res2.json();
+          const house2 = extractMensHouse(data2?.houses || []);
+          if (!cancelled && house2 && house2.capacityBeds > 0) {
+            setMensOccupancy(house2);
+          }
+        }
+      } catch {
+        // Non-blocking
+      } finally {
+        if (!cancelled) setLoadingOccupancy(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <div className="space-y-24 py-12">
       <SEOHead
@@ -76,6 +162,12 @@ export const MadeForMorePage: React.FC = () => {
                 <Users className="w-4 h-4 text-emerald-400" />
                 Separate Men & Women Tracks
               </span>
+              {mensOccupancy && (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-xs font-semibold text-emerald-300">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Men's House: {mensOccupancy.availableBeds} {mensOccupancy.availableBeds === 1 ? 'Bed' : 'Beds'} Available ({mensOccupancy.occupiedBeds}/{mensOccupancy.capacityBeds} Filled)
+                </span>
+              )}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -149,6 +241,55 @@ export const MadeForMorePage: React.FC = () => {
               <span className="px-3 py-1 rounded-full bg-slate-800 text-xs font-semibold text-slate-300">
                 Level II Monitored
               </span>
+            </div>
+
+            {/* Live Bed Occupancy from PUSH for Recovery */}
+            <div className="rounded-2xl bg-slate-950/90 border border-slate-800 p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
+                  <BedDouble className="w-4 h-4 text-emerald-400" />
+                  <span>Live Bed Availability</span>
+                </div>
+                {loadingOccupancy ? (
+                  <span className="text-[11px] text-slate-500">Checking PUSH for Recovery…</span>
+                ) : mensOccupancy ? (
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                      mensOccupancy.availableBeds > 0
+                        ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                        : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                    }`}
+                  >
+                    {mensOccupancy.availableBeds > 0
+                      ? `${mensOccupancy.availableBeds} ${mensOccupancy.availableBeds === 1 ? 'Bed' : 'Beds'} Available`
+                      : 'Waitlist Open'}
+                  </span>
+                ) : (
+                  <span className="text-[11px] text-slate-400">Call for current openings</span>
+                )}
+              </div>
+
+              {mensOccupancy && (
+                <>
+                  <div className="flex items-baseline justify-between text-sm">
+                    <div>
+                      <span className="text-2xl font-extrabold text-white">{mensOccupancy.occupiedBeds}</span>
+                      <span className="text-slate-400 font-semibold"> / {mensOccupancy.capacityBeds} Total Beds Occupied</span>
+                    </div>
+                    <span className="text-xs font-semibold text-slate-400">{mensOccupancy.occupancyPercent}% Filled</span>
+                  </div>
+                  <div className="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500"
+                      style={{ width: `${Math.min(100, Math.max(0, mensOccupancy.occupancyPercent))}%` }}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-slate-500">
+                    <span>{mensOccupancy.name}{mensOccupancy.roomsCount ? ` · ${mensOccupancy.roomsCount} Rooms Configured` : ''}</span>
+                    <span>Synced live with PUSH for Recovery</span>
+                  </div>
+                </>
+              )}
             </div>
 
             <p className="text-sm text-slate-300 leading-relaxed">
