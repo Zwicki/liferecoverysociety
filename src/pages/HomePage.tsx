@@ -119,16 +119,16 @@ export const HomePage: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* Residence Image */}
+                  {/* Chillicothe Community Image (Residence exterior kept private) */}
                   <div className="relative rounded-xl overflow-hidden border border-slate-700 shadow-inner group">
                     <img
-                      src="/assets/made-for-more-home.jpg"
-                      alt="Made for More Recovery Residence Historic Brick Home"
+                      src="/assets/chillicothe-majestic-trolley.jpg"
+                      alt="Historic Downtown Chillicothe, Ohio — Majestic Theatre Arch and Trolley"
                       className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
-                      <span className="bg-slate-900/80 px-2 py-1 rounded backdrop-blur-sm">Historic Brick Setting</span>
+                      <span className="bg-slate-900/80 px-2 py-1 rounded backdrop-blur-sm">Chillicothe, Ohio</span>
                       <span className="bg-phoenix-900/80 text-phoenix-200 px-2 py-1 rounded backdrop-blur-sm">Homelike & Peaceful</span>
                     </div>
                   </div>
@@ -287,8 +287,8 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-6 space-y-4">
               <div className="relative rounded-2xl overflow-hidden border-2 border-amber-600/40 shadow-2xl">
                 <img
-                  src="/assets/made-for-more-home.jpg"
-                  alt="Made for More Residence Historic House"
+                  src="/assets/chillicothe-downtown.jpg"
+                  alt="Historic Downtown Chillicothe, Ohio"
                   className="w-full h-auto object-cover max-h-[500px]"
                 />
                 <div className="absolute top-4 left-4 bg-slate-900/90 border border-amber-500/40 rounded-lg px-3 py-1.5 flex items-center gap-2">
@@ -301,7 +301,7 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
               <p className="text-xs text-slate-400 text-center italic">
-                Our welcoming, historic brick recovery residence located in Chillicothe / Ross County, Ohio.
+                Serving Chillicothe &amp; Ross County, Ohio — exterior photos and residence addresses are kept private to protect resident confidentiality.
               </p>
             </div>
 

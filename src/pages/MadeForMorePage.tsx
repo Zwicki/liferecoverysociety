@@ -187,12 +187,12 @@ export const MadeForMorePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Residence Photo Showcase */}
+          {/* Chillicothe Community Photo Showcase (Residence exterior kept private) */}
           <div className="lg:col-span-5">
             <div className="relative rounded-3xl overflow-hidden border-2 border-amber-600/40 shadow-2xl bg-slate-900 group">
               <img
-                src="/assets/made-for-more-home.jpg"
-                alt="Made for More Recovery Residence - Historic Brick Home"
+                src="/assets/chillicothe-paint-street.jpg"
+                alt="Historic Downtown Chillicothe, Ohio — Serving Ross County Recovery"
                 className="w-full h-full object-cover max-h-[580px] group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
@@ -203,7 +203,7 @@ export const MadeForMorePage: React.FC = () => {
                 </span>
                 <h3 className="text-xl font-bold text-white">A Dignified Place to Heal</h3>
                 <p className="text-xs text-slate-300">
-                  Historic red-brick craftsmanship with spacious porch, warm shared spaces, and quiet reflection rooms in Chillicothe / Ross County, Ohio.
+                  Located in Chillicothe / Ross County, Ohio. To protect resident privacy and safety, exterior photos and street addresses of our homes are shared only during the admissions process.
                 </p>
               </div>
             </div>
